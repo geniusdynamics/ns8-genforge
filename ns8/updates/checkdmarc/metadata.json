@@ -1,0 +1,25 @@
+{
+  "name": "CheckDMARC",
+  "description": {
+    "en": "Checks email-domain DNS records, including SPF, DMARC, DNSSEC, MX, MTA-STS, TLS-RPT and BIMI. Includes a web interface, an HTTP API, scheduled monitoring and NS8 cluster metrics.",
+    "it": "Verifica i record DNS dei domini di posta, inclusi SPF, DMARC, DNSSEC, MX, MTA-STS, TLS-RPT e BIMI. Include un'interfaccia web, un'API HTTP, il monitoraggio pianificato e le metriche del cluster NS8."
+  },
+  "categories": [
+    "communication",
+    "monitoring",
+    "security"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-checkdmarc#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-checkdmarc/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-checkdmarc",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-checkdmarc/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/checkdmarc"
+}
