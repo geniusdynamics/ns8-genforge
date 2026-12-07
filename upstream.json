@@ -130,5 +130,19 @@
   "valkey": {
     "image": "docker.io/valkey/valkey",
     "github": "valkey-io/valkey"
+  },
+  "kafka": {
+    "image": "docker.io/apache/kafka"
+  },
+  "seaweedfs": {
+    "image": "docker.io/chrislusf/seaweedfs",
+    "github": "seaweedfs/seaweedfs"
+  },
+  "nats": {
+    "image": "docker.io/library/nats",
+    "github": "nats-io/nats-server"
+  },
+  "typo3": {
+    "image": "ghcr.io/geniusdynamics/typo3-app"
   }
 }
