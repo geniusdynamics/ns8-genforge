@@ -148,5 +148,11 @@
   "domainmod": {
     "image": "docker.io/domainmod/domainmod",
     "github": "domainmod/domainmod"
+  },
+  "clientfence": {
+    "github": "cPFence/clientfence",
+    "versions": {
+      "1.0.0": "1.0.66"
+    }
   }
 }
