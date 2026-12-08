@@ -874,7 +874,7 @@ function pipeRow(m) {
   return el("tr", {},
     el("td", { class: "mod" },
       repo ? el("a", { class: "name", href: repo, target: "_blank", rel: "noopener", text: m.module || m.name }) : el("span", { class: "name", text: m.module || m.name }),
-      sha && repo ? el("a", { class: "sha", href: repo + "/commit/" + encodeURIComponent(m.dev_sha), target: "_blank", rel: "noopener", "aria-label": "dev commit " + sha, text: "dev " + sha }) : null,
+      sha && repo ? el("a", { class: "sha", href: repo + "/commit/" + encodeURIComponent(m.dev_sha), target: "_blank", rel: "noopener", "aria-label": (m.no_dev ? "main commit " : "dev commit ") + sha, text: (m.no_dev ? "main " : "dev ") + sha }) : null,
       m.error ? el("span", { class: "err", text: m.error }) : null),
     el("td", {}, el("span", { class: "tag" + (m.group === "testing" ? " testing" : ""), text: PIPE_GROUPS[m.group] || "Unknown" })),
     el("td", {}, runChip(m.dev_publish, "Dev publish")),

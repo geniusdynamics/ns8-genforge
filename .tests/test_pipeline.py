@@ -72,6 +72,15 @@ class States(unittest.TestCase):
         self.assertEqual(bp.next_step(bp.STABLE, "passed", "failed", [], [], 0), "Fix the failing QEMU test on dev")
         self.assertEqual(bp.next_step(bp.STABLE, "none", "none", [], [], 0), "Run Publish images on the dev commit")
 
+    def test_next_step_on_main_alone(self):
+        """A module without a dev branch is told about main, not dev."""
+        self.assertEqual(bp.next_step(bp.STABLE, "passed", "failed", [], [], None, "main"),
+                         "Fix the failing QEMU test on main")
+        self.assertEqual(bp.next_step(bp.STABLE, "passed", "passed", [], [], None, "main"),
+                         "Nothing to promote: this module works on main alone")
+        self.assertEqual(bp.next_step(bp.STABLE, "none", "none", [], [], None, "main"),
+                         "Run Publish images on the main commit")
+
 
 class FakeGitHub:
     """Answers module_row calls from fixture data, without any network."""
@@ -107,15 +116,52 @@ class ModuleRow(unittest.TestCase):
     def test_row_from_fixture(self):
         gh = FakeGitHub(self.answers())
         row = bp.module_row(gh, "o", {"name": "ns8-demo", "html_url": "https://github.com/o/ns8-demo"})
-        self.assertEqual(len(gh.paths), 5)
+        # One call for each workflow filename that answered, plus releases, compare, publish and pulls.
+        self.assertEqual(len(gh.paths), 6)
         self.assertEqual((row["group"], row["dev_sha"], row["dev_ahead_of_main"]), (bp.TESTING, self.SHA, 2))
         self.assertEqual((row["dev_publish"]["status"], row["dev_test"]["status"], row["main_test"]["status"]), ("passed", "failed", "passed"))
         self.assertEqual([p["number"] for p in row["prs_to_main"]], [7])
         self.assertEqual((row["status"], row["next_step"]), ("failed", "Fix the failing QEMU test on dev"))
-        self.assertIn("head_sha=" + self.SHA, gh.paths[3])
+        self.assertIn("head_sha=" + self.SHA, gh.paths[4])
 
     def test_repository_without_test_workflow_is_skipped(self):
         self.assertIsNone(bp.module_row(FakeGitHub({}), "o", {"name": "ns8-tool"}))
+
+    def test_newer_test_workflow_filename_is_read(self):
+        """Modules built from the current kickstart use test-module-qemu.yml."""
+        answers = self.answers()
+        answers["/actions/workflows/test-module-qemu.yml/runs"] = answers.pop("/actions/workflows/test-module.yml/runs")
+        gh = FakeGitHub(answers)
+        row = bp.module_row(gh, "o", {"name": "ns8-demo", "html_url": "https://github.com/o/ns8-demo"})
+        self.assertEqual((row["group"], row["dev_test"]["status"]), (bp.TESTING, "failed"))
+        self.assertIn("test-module-qemu.yml/runs", gh.paths[0])
+        self.assertEqual(len(gh.paths), 5)
+
+    def test_old_workflow_name_is_the_fallback(self):
+        """A module with test-module.yml is still read when the newer name is absent."""
+        gh = FakeGitHub(self.answers())
+        row = bp.module_row(gh, "o", {"name": "ns8-demo", "html_url": "https://github.com/o/ns8-demo"})
+        self.assertIsNotNone(row)
+        self.assertIn("test-module-qemu.yml", gh.paths[0])
+        self.assertIn("test-module.yml/runs", gh.paths[1])
+
+    def test_module_without_dev_branch_uses_main(self):
+        """Newer modules work on main alone: mark the row and follow the main test."""
+        answers = self.answers()
+        answers.pop("/compare/main...dev")
+        answers.pop("/pulls")
+        answers["/pulls"] = []
+        answers["/commits/main"] = {"sha": self.SHA}
+        answers["/actions/workflows/test-module-qemu.yml/runs"] = {"workflow_runs": [
+            run(bp.TEST_MAIN, "2026-11-14T04:10:00Z")]}
+        gh = FakeGitHub(answers)
+        row = bp.module_row(gh, "o", {"name": "ns8-demo", "html_url": "https://github.com/o/ns8-demo"})
+        self.assertTrue(row["no_dev"])
+        self.assertIsNone(row["dev_ahead_of_main"])
+        self.assertIn("branch=main", gh.paths[4])
+        self.assertIn("head_sha=" + self.SHA, gh.paths[4])
+        self.assertEqual((row["dev_publish"]["status"], row["dev_test"]["status"]), ("passed", "passed"))
+        self.assertEqual(row["next_step"], "Nothing to promote: this module works on main alone")
 
     def test_api_error_is_recorded_on_the_row(self):
         answers = self.answers()
