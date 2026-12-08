@@ -158,5 +158,9 @@
   "garage": {
     "image": "docker.io/dxflrs/garage",
     "github": "deuxfleurs-org/garage"
+  },
+  "opensearch": {
+    "image": "docker.io/opensearchproject/opensearch",
+    "github": "opensearch-project/OpenSearch"
   }
 }
