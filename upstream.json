@@ -144,5 +144,9 @@
   },
   "typo3": {
     "image": "ghcr.io/geniusdynamics/typo3-app"
+  },
+  "domainmod": {
+    "image": "docker.io/domainmod/domainmod",
+    "github": "domainmod/domainmod"
   }
 }
