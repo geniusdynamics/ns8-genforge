@@ -154,5 +154,9 @@
     "versions": {
       "1.0.0": "1.0.66"
     }
+  },
+  "garage": {
+    "image": "docker.io/dxflrs/garage",
+    "github": "deuxfleurs-org/garage"
   }
 }
