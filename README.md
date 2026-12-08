@@ -95,11 +95,14 @@ The **Pipeline** button in the website header opens a dialog with the CI state o
 the release group (from the GitHub releases), the "Publish images" run of the current `dev` commit,
 the "Test dev on QEMU" run that followed it, the latest "Test main on QEMU" run, the open pull
 requests to `dev` and from `dev` to `main`, how far `dev` is ahead of `main`, and the next step.
+Modules created without a `dev` branch are read on `main`: their row follows the `main` commit and
+its "Test main on QEMU" run, and the next step says the module works on `main` alone.
 It can be filtered by group, by status and by name. The dialog loads `pipeline.json` only when it
 opens; when the file is missing or more than three hours old, it says so.
 
 - `buildpipeline.py` writes `pipeline.json` from the GitHub REST API, with `GITHUB_TOKEN`. It covers
-  every `ns8-*` repository of the organization with a `test-module.yml` ("Test module") workflow,
+  every `ns8-*` repository of the organization with a "Test module on QEMU" workflow, whether the file
+  is `test-module.yml` (older modules) or `test-module-qemu.yml` (modules from the current kickstart),
   except the `tools` and `exclude` lists of `site.json`. It makes about five calls per module and stops
   before the rate limit runs out; a repository that fails is reported on its row and does not stop the run.
 - The `pipeline` workflow runs it every hour and right after `repomd`, and commits only `pipeline.json`

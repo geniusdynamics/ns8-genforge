@@ -11,7 +11,8 @@ For each ns8-* module of the organization that has a "Test module" workflow,
 it reports the release group, the dev commit, the "Publish images" run of that
 commit, the QEMU test of dev that followed it, the latest QEMU test of main,
 the open pull requests to dev and from dev to main, how far dev is ahead of
-main, and the next step.
+main, and the next step. The workflow file is "test-module.yml" in older
+modules and "test-module-qemu.yml" in those built from the current kickstart.
 
 Everything it writes is public data read from the GitHub REST API.
 Only the Python standard library is needed.
@@ -29,7 +30,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 API = "https://api.github.com"
-TEST_WORKFLOW = "test-module.yml"        # workflow "Test module"
+# The test workflow is "test-module.yml" in older modules and "test-module-qemu.yml"
+# in those created from the current kickstart; both are named "Test module on QEMU".
+TEST_WORKFLOWS = ("test-module-qemu.yml", "test-module.yml")
 PUBLISH_WORKFLOW = "publish-images.yml"  # workflow "Publish images"
 TEST_DEV = "Test dev on QEMU"
 TEST_MAIN = "Test main on QEMU"
@@ -114,18 +117,20 @@ def run_info(run):
     return {"status": run_state(run), "url": run.get("html_url"), "created_at": run.get("created_at")}
 
 
-def pick_dev_test(test_runs, publish_run):
+def pick_dev_test(test_runs, publish_run, branch="dev"):
     """The QEMU test of the current dev commit.
 
     "Test module" runs on the default branch (workflow_run), so its head_sha is
     not the dev one: take the runs named "Test dev on QEMU" started after the
     publish run of the dev commit, and prefer the latest one that was not
     skipped, since a re-run after a skipped run is the one that counts.
+    Modules without a dev branch test main, so their run is "Test main on QEMU".
     """
     if not publish_run:
         return None
+    name = TEST_MAIN if branch == "main" else TEST_DEV
     since = publish_run.get("created_at") or ""
-    candidates = sorted((r for r in test_runs if r.get("display_title") == TEST_DEV and (r.get("created_at") or "") >= since),
+    candidates = sorted((r for r in test_runs if r.get("display_title") == name and (r.get("created_at") or "") >= since),
                         key=lambda r: r.get("created_at") or "")
     if not candidates:
         return None
@@ -156,24 +161,28 @@ def overall(publish, test):
     return "passed" if test == "passed" else "none"
 
 
-def next_step(group, publish, test, prs_to_dev, prs_to_main, ahead):
+def next_step(group, publish, test, prs_to_dev, prs_to_main, ahead, branch="dev"):
+    """The next thing to do. branch is "main" for modules that have no dev branch."""
+    dev = "dev" if branch == "dev" else "main"
     if prs_to_dev:
-        return "Merge the open PR to dev once its checks pass"
+        return f"Merge the open PR to {dev} once its checks pass"
     if publish in ("queued", "running"):
         return "Waiting for Publish images"
     if publish == "failed":
-        return "Fix the image build on dev"
+        return f"Fix the image build on {dev}"
     if publish == "none":
-        return "Run Publish images on the dev commit"
+        return f"Run Publish images on the {dev} commit"
     if test == "none" and publish == "passed":
-        return "Waiting for the QEMU test of the current dev"
+        return f"Waiting for the QEMU test of the current {dev}"
     if test in ("queued", "running"):
-        return "Waiting for Test dev on QEMU"
+        return f"Waiting for Test {dev} on QEMU"
     if test == "failed":
-        return "Fix the failing QEMU test on dev"
+        return f"Fix the failing QEMU test on {dev}"
     if test == "passed" and prs_to_main:
         return "Release owner merges the PR to main" if group == STABLE else "Merge the PR to main"
     if test == "passed":
+        if branch != "dev":
+            return "Nothing to promote: this module works on main alone"
         return "Nothing to promote" if not ahead else "Open the PR to main"
     return "Waiting for the test run"
 
@@ -183,19 +192,30 @@ def pr_info(pr):
             "head": (pr.get("head") or {}).get("ref"), "draft": bool(pr.get("draft"))}
 
 
+def test_runs_of(gh, base):
+    """The runs of the "Test module" workflow, whichever filename the module uses.
+
+    None when neither exists, so the repository is not a module.
+    """
+    for workflow in TEST_WORKFLOWS:
+        tests = gh.get(f"{base}/actions/workflows/{workflow}/runs?per_page=100&exclude_pull_requests=true")
+        if tests is not None:
+            return tests.get("workflow_runs") or []
+    return None
+
+
 def module_row(gh, org, repo):
     """The pipeline row of one repository, or None when it has no "Test module" workflow."""
     name = repo["name"]
     base = f"/repos/{org}/{name}"
-    # 1. The test runs; a 404 means the repository has no "Test module" workflow.
-    tests = gh.get(f"{base}/actions/workflows/{TEST_WORKFLOW}/runs?per_page=100&exclude_pull_requests=true")
-    if tests is None:
+    # 1. The test runs; None means the repository has no "Test module" workflow.
+    test_runs = test_runs_of(gh, base)
+    if test_runs is None:
         return None
-    test_runs = tests.get("workflow_runs") or []
     row = {"name": name, "module": name.removeprefix("ns8-"), "repo": repo.get("html_url") or f"https://github.com/{org}/{name}",
            "group": UNRELEASED, "release": None, "dev_sha": None, "dev_publish": None, "dev_test": None,
            "main_test": run_info(pick_main_test(test_runs)), "prs_to_dev": [], "prs_to_main": [],
-           "dev_ahead_of_main": None, "status": "none", "next_step": "", "error": None}
+           "dev_ahead_of_main": None, "status": "none", "next_step": "", "error": None, "no_dev": False}
     try:
         # 2. Releases give the group.
         releases = gh.get(f"{base}/releases?per_page=100") or []
@@ -204,7 +224,11 @@ def module_row(gh, org, repo):
         if latest:
             row["release"] = {"tag": latest.get("tag_name"), "url": latest.get("html_url"), "prerelease": bool(latest.get("prerelease"))}
         # 3. The comparison gives how far dev is ahead and the dev commit itself.
+        # Newer modules work on main alone, so a missing dev branch is not an error:
+        # the row then describes main and says so in the next step.
         compare = gh.get(f"{base}/compare/main...dev")
+        if compare is None:
+            row["no_dev"] = True
         dev_sha = None
         if compare:
             row["dev_ahead_of_main"] = compare.get("ahead_by")
@@ -213,17 +237,20 @@ def module_row(gh, org, repo):
                 dev_sha = (compare.get("merge_base_commit") or {}).get("sha")  # dev is contained in main
             elif len(commits) >= compare["ahead_by"]:
                 dev_sha = commits[-1].get("sha")
-        if not dev_sha:
+        if not dev_sha and row["no_dev"]:
+            dev_sha = (gh.get(f"{base}/commits/main") or {}).get("sha")
+        elif not dev_sha:
             dev_sha = (gh.get(f"{base}/commits/dev") or {}).get("sha")
         row["dev_sha"] = dev_sha
         # 4. The publish run of that commit.
         publish_run = None
         if dev_sha:
-            query = urllib.parse.urlencode({"branch": "dev", "head_sha": dev_sha, "per_page": 5})
+            branch = "main" if row["no_dev"] else "dev"
+            query = urllib.parse.urlencode({"branch": branch, "head_sha": dev_sha, "per_page": 5})
             runs = (gh.get(f"{base}/actions/workflows/{PUBLISH_WORKFLOW}/runs?{query}") or {}).get("workflow_runs") or []
             publish_run = max(runs, key=lambda r: r.get("created_at") or "", default=None)
         row["dev_publish"] = run_info(publish_run)
-        row["dev_test"] = run_info(pick_dev_test(test_runs, publish_run))
+        row["dev_test"] = run_info(pick_dev_test(test_runs, publish_run, "main" if row["no_dev"] else "dev"))
         # 5. Open pull requests.
         pulls = gh.get(f"{base}/pulls?state=open&per_page=100") or []
         row["prs_to_dev"] = [pr_info(p) for p in pulls if (p.get("base") or {}).get("ref") == "dev"]
@@ -235,7 +262,8 @@ def module_row(gh, org, repo):
     test = (row["dev_test"] or {}).get("status", "none")
     row["status"] = "error" if row["error"] else overall(publish, test)
     row["next_step"] = "Check the error and run again" if row["error"] else \
-        next_step(row["group"], publish, test, row["prs_to_dev"], row["prs_to_main"], row["dev_ahead_of_main"])
+        next_step(row["group"], publish, test, row["prs_to_dev"], row["prs_to_main"], row["dev_ahead_of_main"],
+                  "main" if row["no_dev"] else "dev")
     return row
 
 
@@ -249,7 +277,7 @@ def safe_row(gh, org, repo):
                 "repo": repo.get("html_url"), "group": UNRELEASED, "release": None, "dev_sha": None,
                 "dev_publish": None, "dev_test": None, "main_test": None, "prs_to_dev": [], "prs_to_main": [],
                 "dev_ahead_of_main": None, "status": "error", "next_step": "Check the error and run again",
-                "error": str(ex) if isinstance(ex, ApiError) else type(ex).__name__}
+                "error": str(ex) if isinstance(ex, ApiError) else type(ex).__name__, "no_dev": False}
 
 
 def candidates(repos, cfg):
