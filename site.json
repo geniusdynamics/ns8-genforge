@@ -6,7 +6,8 @@
     "ns8-module-generator",
     "ns8-ui-lib",
     "ns8-generator-module-template",
-    "ns8-new-ui-starter-kit"
+    "ns8-new-ui-starter-kit",
+    "ns8-agent-skills"
   ],
   "exclude": []
 }

@@ -162,5 +162,9 @@
   "opensearch": {
     "image": "docker.io/opensearchproject/opensearch",
     "github": "opensearch-project/OpenSearch"
+  },
+  "graylog": {
+    "image": "docker.io/graylog/graylog",
+    "github": "Graylog2/graylog2-server"
   }
 }
