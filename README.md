@@ -423,6 +423,7 @@ All apps are sorted by categories and listed alphabetically. Click on the stars 
 | Category | Company                        | Description                      |                                                         GitHub Stars                                                          |          Alternative to           |                          NS8link                          |
 | :------- | :----------------------------- | :------------------------------- | :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------: | :-------------------------------------------------------: |
 | **PaaS** | [Coolify](https://coolify.io/) | Self-hostable Heroku alternative | [![GitHub Stars](https://img.shields.io/github/stars/coollabsio/coolify?style=social)](https://github.com/coollabsio/coolify) | [Heroku](https://www.heroku.com/) | [NS8link](https://github.com/geniusdynamics/ns8-coolify/) |
+| **PaaS** | [OpenShip](https://openship.io/) | Self-hosted deployment platform to build, deploy and run apps and databases on your own servers, with a web dashboard, CLI/API, optional mail hosting and per-domain routing | [![GitHub Stars](https://img.shields.io/github/stars/oblien/openship?style=social)](https://github.com/oblien/openship) | [Heroku](https://www.heroku.com/), [Coolify](https://coolify.io/) | [NS8link](https://github.com/geniusdynamics/ns8-openship/) |
 
 ## 16) Scheduling
 

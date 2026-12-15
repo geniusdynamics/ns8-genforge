@@ -166,5 +166,9 @@
   "graylog": {
     "image": "docker.io/graylog/graylog",
     "github": "Graylog2/graylog2-server"
+  },
+  "openship": {
+    "image": "ghcr.io/oblien/openship-dashboard",
+    "github": "oblien/openship"
   }
 }
