@@ -1,0 +1,24 @@
+{
+  "name": "CMDB Sync",
+  "description": {
+    "en": "Synchronizes assets from NS8 sources into a central CMDB such as GLPI, keeping IT assets and resources in step across modules like GLPI, DomainMOD and NetBox.",
+    "it": "Sincronizza gli asset dalle fonti NS8 in un CMDB centrale come GLPI, mantenendo allineati asset e risorse IT tra moduli come GLPI, DomainMOD e NetBox."
+  },
+  "categories": [
+    "monitoring",
+    "system_administration"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-cmdb-sync#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-cmdb-sync/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-cmdb-sync",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-cmdb-sync/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/cmdb-sync"
+}
