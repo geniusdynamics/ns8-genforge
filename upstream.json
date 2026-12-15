@@ -152,7 +152,9 @@
   "clientfence": {
     "github": "cPFence/clientfence",
     "versions": {
-      "1.0.0": "1.0.66"
+      "1.0.0": "1.0.66",
+      "1.0.1": "1.0.67",
+      "1.0.2": "1.0.68"
     }
   },
   "garage": {
