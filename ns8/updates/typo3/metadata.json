@@ -1,0 +1,23 @@
+{
+  "name": "TYPO3",
+  "description": {
+    "en": "TYPO3 CMS 14 LTS with Apache, PHP 8.4 and PostgreSQL on NethServer 8. Multiple sites, backend sign-in, an optional Valkey page cache, AI and secret integration and agent access via MCP.",
+    "it": "TYPO3 CMS 14 LTS con Apache, PHP 8.4 e PostgreSQL su NethServer 8. Siti multipli, accesso al backend, cache di pagina Valkey opzionale, integrazione con servizi AI e segreti e accesso degli agenti tramite MCP."
+  },
+  "categories": [
+    "web"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-typo3#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-typo3/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-typo3",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-typo3/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/typo3"
+}

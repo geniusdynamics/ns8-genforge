@@ -1,0 +1,24 @@
+{
+  "name": "OpenSearch",
+  "description": {
+    "en": "OpenSearch is a distributed search and analytics engine with OpenSearch Dashboards as its web interface: full-text search, log analytics, visualizations and dashboards, with the security plugin enabled and optional single sign-on.",
+    "it": "OpenSearch è un motore distribuito di ricerca e analisi con OpenSearch Dashboards come interfaccia web: ricerca full-text, analisi dei log, visualizzazioni e dashboard, con il plugin di sicurezza attivo e single sign-on opzionale."
+  },
+  "categories": [
+    "database",
+    "monitoring"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-opensearch#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-opensearch/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-opensearch",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-opensearch/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/opensearch"
+}
