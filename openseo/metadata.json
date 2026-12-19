@@ -1,0 +1,22 @@
+{
+  "name": "OpenSEO",
+  "description": {
+    "en": "Open source SEO tool: keyword research, rank tracking, competitor insights, backlinks, site audits and AI visibility, with an MCP server for AI agents."
+  },
+  "categories": [
+    "web"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-openseo#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-openseo/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-openseo",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-openseo/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/openseo"
+}
