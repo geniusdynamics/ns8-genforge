@@ -1,0 +1,24 @@
+{
+  "name": "ClientFence",
+  "description": {
+    "en": "ClientFence is a billing and client management platform for hosting businesses: invoices, payments, orders, domains, hosting accounts and support tickets in one client area, with MariaDB and a web store.",
+    "it": "ClientFence è una piattaforma di fatturazione e gestione clienti per le aziende di hosting: fatture, pagamenti, ordini, domini, account di hosting e ticket di assistenza in un'unica area clienti, con MariaDB e uno store web."
+  },
+  "categories": [
+    "office",
+    "web"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-clientfence#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-clientfence/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-clientfence",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-clientfence/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/clientfence"
+}

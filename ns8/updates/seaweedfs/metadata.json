@@ -1,0 +1,24 @@
+{
+  "name": "SeaweedFS",
+  "description": {
+    "en": "SeaweedFS S3 object storage for other NS8 modules and external tools, with bucket-scoped client keys, an optional public endpoint, an Iceberg catalog and an admin dashboard behind single sign-on.",
+    "it": "Archivio oggetti S3 SeaweedFS per gli altri moduli NethServer 8 e per strumenti esterni, con chiavi dei client limitate a un singolo bucket, endpoint pubblico opzionale, catalogo Iceberg e dashboard di amministrazione protetta da single sign-on."
+  },
+  "categories": [
+    "storage",
+    "development"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.africa"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-seaweedfs#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-seaweedfs/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-seaweedfs",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-seaweedfs/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/seaweedfs"
+}

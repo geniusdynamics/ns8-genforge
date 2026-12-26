@@ -1,0 +1,24 @@
+{
+  "name": "DomainMOD",
+  "description": {
+    "en": "DomainMOD manages your domains and other internet assets in one place: expiry tracking and renewal calendar, SSL certificates, hosting accounts, watch lists and TLD pricing, with MariaDB and optional single sign-on.",
+    "it": "DomainMOD gestisce domini e altre risorse internet in un unico posto: scadenze e calendario dei rinnovi, certificati SSL, account di hosting, watch list e prezzi dei TLD, con MariaDB e single sign-on opzionale."
+  },
+  "categories": [
+    "office",
+    "system_administration"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-domainmod#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-domainmod/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-domainmod",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-domainmod/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/domainmod"
+}

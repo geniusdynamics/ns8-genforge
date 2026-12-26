@@ -1,0 +1,24 @@
+{
+  "name": "GitHub Runner",
+  "description": {
+    "en": "Ephemeral, rootless GitHub Actions runner for NS8: isolated instances, just-in-time registration, optional Podman socket access and persistent local caches, so private builds run on your own node.",
+    "it": "Runner GitHub Actions effimero e rootless per NS8: istanze isolate, registrazione just-in-time, accesso opzionale al socket Podman e cache locali persistenti, per eseguire le build private sul proprio nodo."
+  },
+  "categories": [
+    "system_administration",
+    "development"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-github-runner#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-github-runner/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-github-runner",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-github-runner/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/github-runner"
+}

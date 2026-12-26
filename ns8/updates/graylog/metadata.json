@@ -1,0 +1,23 @@
+{
+  "name": "Graylog",
+  "description": {
+    "en": "Graylog is a centralized logging platform: collect, index and search logs from your whole infrastructure in one place, with a web interface, dashboards and streams, backed by the Graylog Data Node (OpenSearch) and MongoDB.",
+    "it": "Graylog è una piattaforma centralizzata di gestione dei log: raccoglie, indicizza e cerca i log di tutta l'infrastruttura in un unico posto, con interfaccia web, dashboard e stream, supportata dal Graylog Data Node (OpenSearch) e da MongoDB."
+  },
+  "categories": [
+    "monitoring"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-graylog#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-graylog/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-graylog",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-graylog/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/graylog"
+}

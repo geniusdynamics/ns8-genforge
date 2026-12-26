@@ -1,0 +1,24 @@
+{
+  "name": "OpenShip",
+  "description": {
+    "en": "OpenShip is a self-hosted deployment platform: build, deploy and run your applications and databases on your own servers, with projects, environments, a web dashboard, CLI and API, optional mail hosting and per-domain routing.",
+    "it": "OpenShip è una piattaforma di deployment self-hosted: compila, distribuisce ed esegue applicazioni e database sui tuoi server, con progetti, ambienti, dashboard web, CLI e API, hosting mail opzionale e routing per dominio."
+  },
+  "categories": [
+    "development",
+    "system_administration"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://openship.io/docs/",
+    "bug_url": "https://github.com/geniusdynamics/ns8-openship/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-openship",
+    "relnotes_url": "https://github.com/oblien/openship/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/openship"
+}
