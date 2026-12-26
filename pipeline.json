@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:07:47+00:00",
+ "generated_at": "2026-12-26T13:33:24+00:00",
  "org": "geniusdynamics",
  "groups": {
   "stable": "Stable release",
@@ -1981,9 +1981,9 @@
     "created_at": "2026-12-10T13:04:32Z"
    },
    "main_test": {
-    "status": "passed",
-    "url": "https://github.com/geniusdynamics/ns8-limesurvey/actions/runs/51904785893",
-    "created_at": "2026-12-26T05:45:27Z"
+    "status": "failed",
+    "url": "https://github.com/geniusdynamics/ns8-limesurvey/actions/runs/51930527043",
+    "created_at": "2026-12-26T09:49:41Z"
    },
    "prs_to_dev": [],
    "prs_to_main": [],
@@ -2526,8 +2526,8 @@
    },
    "main_test": {
     "status": "passed",
-    "url": "https://github.com/geniusdynamics/ns8-ntfy/actions/runs/51900725401",
-    "created_at": "2026-12-26T05:06:32Z"
+    "url": "https://github.com/geniusdynamics/ns8-ntfy/actions/runs/51929678518",
+    "created_at": "2026-12-26T09:41:39Z"
    },
    "prs_to_dev": [],
    "prs_to_main": [],
