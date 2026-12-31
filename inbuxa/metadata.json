@@ -1,0 +1,20 @@
+{
+  "name": "Inbuxa Server",
+  "description": {
+    "en": "Mail, calendars, contacts and files with JMAP, SMTP and optional legacy mail protocols."
+  },
+  "categories": ["communication", "collaboration"],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "info@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-inbuxa-server/blob/1.0.1/README.md",
+    "bug_url": "https://github.com/geniusdynamics/ns8-inbuxa-server/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-inbuxa-server",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-inbuxa-server/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/inbuxa"
+}
