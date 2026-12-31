@@ -1,0 +1,19 @@
+{
+  "name": "ClamAV",
+  "description": {
+    "en": "Private, authenticated malware scanner for NS8 mail providers over the cluster's WireGuard network."
+  },
+  "categories": ["security", "communication"],
+  "authors": [
+    {
+      "name": "Genius Dynamics"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-clamav/blob/1.0.0/README.md",
+    "bug_url": "https://github.com/geniusdynamics/ns8-clamav/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-clamav",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-clamav/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/clamav"
+}
