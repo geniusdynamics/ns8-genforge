@@ -1,0 +1,20 @@
+{
+  "name": "Inbuxa Webmail",
+  "description": {
+    "en": "Webmail for Inbuxa and compatible JMAP mail servers, with OAuth sign-in through the mail server."
+  },
+  "categories": ["communication"],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-inbuxa-webmail/blob/1.0.0/README.md",
+    "bug_url": "https://github.com/geniusdynamics/ns8-inbuxa-webmail/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-inbuxa-webmail",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-inbuxa-webmail/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/inbuxa-webmail"
+}

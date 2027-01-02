@@ -1,0 +1,19 @@
+{
+  "name": "Rspamd",
+  "description": {
+    "en": "Private shared mail spam scanner with optional required ClamAV inspection."
+  },
+  "categories": ["security", "communication"],
+  "authors": [
+    {
+      "name": "Genius Dynamics"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-rspamd/blob/1.0.0/docs/operator.md",
+    "bug_url": "https://github.com/geniusdynamics/ns8-rspamd/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-rspamd",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-rspamd/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/rspamd"
+}

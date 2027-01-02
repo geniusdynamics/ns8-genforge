@@ -1,0 +1,23 @@
+{
+  "name": "NATS",
+  "description": {
+    "en": "NATS messaging with JetStream persistence for other NS8 modules, such as real-time KumoMTA delivery events, with an optional NUI dashboard behind single sign-on.",
+    "it": "Messaggistica NATS con persistenza JetStream per gli altri moduli NethServer 8, ad esempio per gli eventi di consegna di KumoMTA in tempo reale, con una dashboard NUI opzionale protetta da single sign-on."
+  },
+  "categories": [
+    "development"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.africa"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-nats#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-nats/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-nats",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-nats/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/nats"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Apache Kafka",
+  "description": {
+    "en": "Apache Kafka event streaming for other NS8 modules, with SCRAM/PLAIN client authentication and ACLs. Optional NATS JetStream bridge, S3 archive and the Kafbat UI dashboard.",
+    "it": "Streaming di eventi Apache Kafka per gli altri moduli NethServer 8, con autenticazione dei client SCRAM/PLAIN e ACL. Sono opzionali il bridge NATS JetStream, l'archivio su S3 e la dashboard Kafbat UI."
+  },
+  "categories": [
+    "development"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.africa"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-kafka#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-kafka/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-kafka",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-kafka/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/kafka"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Garage",
+  "description": {
+    "en": "Garage is an S3-compatible distributed object store for self-hosted deployments: a lightweight, fault-tolerant storage service for files, backups and static websites, with a web admin UI and a single-node cluster layout applied automatically.",
+    "it": "Garage è un archivio oggetti distribuito compatibile con S3 per installazioni self-hosted: un servizio di archiviazione leggero e tollerante ai guasti per file, backup e siti statici, con interfaccia web di amministrazione e layout del cluster a nodo singolo applicato automaticamente."
+  },
+  "categories": [
+    "storage"
+  ],
+  "authors": [
+    {
+      "name": "Genius Dynamics",
+      "email": "support@genius.ke"
+    }
+  ],
+  "docs": {
+    "documentation_url": "https://github.com/geniusdynamics/ns8-garage#readme",
+    "bug_url": "https://github.com/geniusdynamics/ns8-garage/issues",
+    "code_url": "https://github.com/geniusdynamics/ns8-garage",
+    "relnotes_url": "https://github.com/geniusdynamics/ns8-garage/releases"
+  },
+  "source": "ghcr.io/geniusdynamics/garage"
+}
